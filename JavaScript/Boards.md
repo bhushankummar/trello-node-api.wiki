@@ -18,22 +18,22 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 #### Create Board
 ```js
     var data = {
-            name: 'BOARD',
-            defaultLabels: false,
-            defaultLists: false,
-            desc: 'Board description.',
-            idOrganization: 'BOARD123456789',
-            idBoardSource: 'BOARD123456789',
-            keepFromSource: 'none',
-            powerUps: 'all',
-            prefs_permissionLevel: 'private',
-            prefs_voting: 'disabled',
-            prefs_comments: 'members',
-            prefs_invitations: 'members',
-            prefs_selfJoin: true,
-            prefs_cardCovers: true,
-            prefs_background: 'blue',
-            prefs_cardAging: 'regular'
+        name: 'BOARD_NAME', // REQUIRED
+        defaultLabels: false,
+        defaultLists: false,
+        desc: 'Board description.',
+        idOrganization: 'ORGANIZATION_ID',
+        idBoardSource: 'BOARD_ID',
+        keepFromSource: 'none',
+        powerUps: 'all',
+        prefs_permissionLevel: 'private',
+        prefs_voting: 'disabled',
+        prefs_comments: 'members',
+        prefs_invitations: 'members',
+        prefs_selfJoin: true,
+        prefs_cardCovers: true,
+        prefs_background: 'blue',
+        prefs_cardAging: 'regular'
     };
     Trello.board.create(data).then(function (response) {
         console.log('response ', response);
@@ -71,13 +71,13 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update Board
 ```js
-     var id = 'BOARD_ID';
+     var id = 'BOARD_ID'; // REQUIRED
      var data = {
          name: 'BOARD',
          desc: 'Board descriptions',
          closed: false,
          subscribed: false,
-         idOrganization: '',
+         idOrganization: 'ORGANIZATION_ID',
          prefs_permissionLevel: 'private',
          prefs_selfJoin: true,
          prefs_cardCovers: true,
@@ -93,7 +93,7 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
          labelNames_red: 'Test Label 4',
          labelNames_purple: 'Test Label 5',
          labelNames_blue: 'Test Label 6'
-     };     
+     };    
      Trello.board.update(id, data).then(function (response) {
          console.log('response ', response);
      }).catch(function (error) {

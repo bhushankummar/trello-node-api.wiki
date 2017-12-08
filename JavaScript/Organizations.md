@@ -49,20 +49,20 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 ```
 #### Update Organization
 ```js
-    var id = 'ORGANIZATION_ID';
+    var id = 'ORGANIZATION_ID'; // REQUIRED
     var data = {
-        name: 'or123',
-        displayName: 'ORGANIZATION_DISPLAY_NAME',
-        desc: 'Organization descriptions',
-        website: '',
-        prefs_associatedDomain: '',
-        prefs_externalMembersDisabled: false,
-        prefs_googleAppsVersion: 1,
-        prefs_boardVisibilityRestrict_org: 'none',
-        prefs_boardVisibilityRestrict_private: 'none',
-        prefs_boardVisibilityRestrict_public: 'none',
-        prefs_orgInviteRestrict: '*.test.com',
-        prefs_permissionLevel: 'public'
+       name: 'or123',
+       displayName: 'ORGANIZATION_DISPLAY_NAME',
+       desc: 'Organization descriptions',
+       website: 'https://example.com',
+       prefs_associatedDomain: 'trello.com',
+       prefs_externalMembersDisabled: false,
+       prefs_googleAppsVersion: 1,
+       prefs_boardVisibilityRestrict_org: 'none',
+       prefs_boardVisibilityRestrict_private: 'none',
+       prefs_boardVisibilityRestrict_public: 'none',
+       prefs_orgInviteRestrict: '*.test.com',
+       prefs_permissionLevel: 'public'
     };
     Trello.organization.update(id, data).then(function (response) {
         console.log('response ', response);

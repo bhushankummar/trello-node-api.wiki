@@ -18,9 +18,9 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 #### Create Labels
 ```js
     var data = {
-        name: 'LABEL_NAME',
-        color: 'orange',
-        idBoard: 'BOARD_ID'
+        name: 'LABEL_NAME', // REQUIRED
+        color: 'orange', // REQUIRED
+        idBoard: 'BOARD_ID' // REQUIRED
     };
     Trello.label.create(data).then(function (response) {
         console.log('response ', response);
@@ -40,8 +40,11 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update Label
 ```js
-    var id = 'LABEL_ID';
-    var data = {name: 'NAME', color: 'orange'};
+    var id = 'LABEL_ID';  // REQUIRED
+    var data = {
+        name: 'NAME', 
+        color: 'orange'
+    };
     Trello.label.update(id, data).then(function (response) {
         console.log('response ', response);
     }).catch(function (error) {

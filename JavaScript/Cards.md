@@ -22,7 +22,7 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
         desc: 'Card description',
         pos: 'top',
         idList: 'LIST_ID', //REQUIRED
-        due: false,
+        due: null,
         dueComplete: false,
         idMembers: ['MEMBER_ID', 'MEMBER_ID', 'MEMBER_ID'],
         idLabels: ['LABEL_ID', 'LABEL_ID', 'LABEL_ID'],
@@ -58,20 +58,20 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update card
 ```js
-    var id = 'CARD_ID';
+    var id = 'CARD_ID'; // REQUIRED
     var data = {
-        name: 'CARD_NAME_TEST',
-        desc: 'Card description',
-        closed: false,
-        idMembers: 'MEMBER_ID,MEMBER_ID,MEMBER_ID',
-        idAttachmentCover: '',
-        idList: '',
-        idLabels: 'LABEL_ID, LABEL_ID, LABEL_ID',
-        idBoard: false,
-        pos: 'top',
-        due: null,
-        dueComplete: false,
-        subscribed: false
+       name: 'CARD_NAME_TEST',
+       desc: 'Card description',
+       closed: false,
+       idMembers: 'MEMBER_ID,MEMBER_ID,MEMBER_ID',
+       idAttachmentCover: null,
+       idList: 'LIST_ID',
+       idLabels: 'LABEL_ID, LABEL_ID, LABEL_ID',
+       idBoard: false,
+       pos: 'top',
+       due: null,
+       dueComplete: false,
+       subscribed: false
     };
     Trello.card.update(id, data).then(function (response) {
         console.log('response ', response);

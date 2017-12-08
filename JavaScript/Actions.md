@@ -35,8 +35,10 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update Action
 ```js
-   var id = 'ACTION_ID';
-   var data = {text: 'text'};
+   var id = 'ACTION_ID';  // REQUIRED
+   var data = {
+       text: 'text' // REQUIRED
+   };
    Trello.action.update(id, data).then(function (response) {
        console.log('response ', response);
    }).catch(function (error) {

@@ -49,7 +49,7 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update checklist
 ```js
-    var id = 'CHECKLIST_ID';
+    var id = 'CHECKLIST_ID'; // REQUIRED
     var data = {
         name: 'CHECKLIST_NAME',
         pos: 'top'

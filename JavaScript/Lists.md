@@ -18,10 +18,10 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 #### Create List
 ```js
     var data = {
-        name: 'LIST_NAME',
-        idBoard: 'BOARD_ID',
-        idListSource: '',
-        pos: 'top'
+         name: 'LIST_NAME', // REQUIRED
+         idBoard: 'BOARD_ID', // REQUIRED
+         idListSource: 'LIST_ID',
+         pos: 'top'
     };
     Trello.list.create(data).then(function (response) {
         console.log('response ', response);
@@ -50,7 +50,7 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update List
 ```js
-     var id = 'LIST_ID';
+     var id = 'LIST_ID'; // REQUIRED
      var data = {
          name: 'LIST_NAME',
          closed: false,

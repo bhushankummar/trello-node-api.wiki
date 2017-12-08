@@ -35,7 +35,7 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update Notification
 ```js
-    var id = 'NOTIFICATION_ID';
+    var id = 'NOTIFICATION_ID'; // REQUIRED
     var data = {
         unread: false
     };

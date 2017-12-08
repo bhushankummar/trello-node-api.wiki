@@ -50,11 +50,11 @@ var Trello = require('trello-node-api')(TRELLO_API_KEY, TRELLO_OAUTH_TOKEN);
 
 #### Update Webhook
 ```js
-    var id = 'WEBHOOK_ID';
+    var id = 'WEBHOOK_ID'; // REQUIRED
     var data = {
         displayName: 'ORGANIZATION_DISPLAY_NAME',
         description: 'Webhook descriptions',
-        callbackURL: '',
+        callbackURL: 'https://mycallbackurl.com/',
         idModel: 'MODEL_ID',
         active: false
     };
