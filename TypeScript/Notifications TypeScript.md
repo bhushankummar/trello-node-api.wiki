@@ -20,21 +20,26 @@ Trello.setOauthToken(oauthToken);
 
 #### Search Notification
 ```ts
-    let response = await Trello.notification.search('NOTIFICATION_ID').catch(error => {
+    try {
+        response = await Trello.notification.search('NOTIFICATION_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Field Notification
 ```ts
-    let response = await Trello.notification.searchField('NOTIFICATION_ID', 'FIELD_NAME').catch(error => {
+    let response;
+    try {
+        response = await Trello.notification.searchField('NOTIFICATION_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
@@ -44,10 +49,13 @@ Trello.setOauthToken(oauthToken);
     let data = {
         unread: false
     };
-    let response = await Trello.notification.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.notification.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

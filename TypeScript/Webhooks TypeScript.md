@@ -26,58 +26,73 @@ Trello.setOauthToken(oauthToken);
         idModel: 'MODEL_ID', // REQUIRED
         active: false
     };
-    let response = await Trello.webhook.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.webhook.create(data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search webhook
 ```ts
-    let response = await Trello.webhook.search('WEBHOOK_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.webhook.search('WEBHOOK_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Field Webhook
 ```ts
-    let response = await Trello.webhook.searchField('WEBHOOK_ID', 'FIELD_NAME').catch(error => {
+    let response;
+    try {
+        response = await Trello.webhook.searchField('WEBHOOK_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Update Webhook
 ```ts
-    let id = 'WEBHOOK_ID';  // REQUIRED
+    let id = 'WEBHOOK_ID'; // REQUIRED
     let data = {
         displayName: 'ORGANIZATION_DISPLAY_NAME',
         description: 'Webhook descriptions',
-        callbackURL: '',
+        callbackURL: 'https://mycallbackurl.com/',
         idModel: 'MODEL_ID',
         active: false
     };
-    let response = await Trello.webhook.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.webhook.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Delete Webhook
 ```ts
-    let response = await Trello.webhook.del('WEBHOOK_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.webhook.del('WEBHOOK_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

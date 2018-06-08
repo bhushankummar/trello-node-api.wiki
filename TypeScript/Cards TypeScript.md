@@ -34,31 +34,39 @@ Trello.setOauthToken(oauthToken);
         idCardSource: 'CARD_ID',
         keepFromSource: 'attachments,checklists,comments,due,labels,members,stickers'
     };
-    let response = await Trello.card.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.card.create(data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
-``` 
+```
 
 #### Search Card
 ```ts
-   let response = await Trello.card.search('CARD_ID').catch(error => {
-       if (error) {
-           console.log('error ', error);
-       }
-   });
-   console.log('response', response);
+    let response;
+    try {
+        response = await Trello.card.search('CARD_ID');
+    } catch (error) {
+        if (error) {
+            console.log('error ', error);
+        }
+    }
+    console.log('response', response);
 ```
 
 #### Search Field Card
 ```ts
-    let response = await Trello.card.searchField('CARD_ID', 'FIELD_NAME').catch(error => {
+    try {
+        response = await Trello.card.searchField('CARD_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
@@ -79,21 +87,26 @@ Trello.setOauthToken(oauthToken);
         dueComplete: false,
         subscribed: false,
     };
-    let response = await Trello.card.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.card.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
-
+    }
     console.log('response', response);
 ```
 
 ##### Delete Card
 ```ts
-    let response = await Trello.card.del('CARD_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.card.del('CARD_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

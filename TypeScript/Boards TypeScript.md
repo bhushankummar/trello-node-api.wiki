@@ -38,42 +38,53 @@ Trello.setOauthToken(oauthToken);
         prefs_background: 'blue',
         prefs_cardAging: 'regular'
     };
-    let response = await Trello.board.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.board.create(data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Board
 ```ts
-    let response = await Trello.board.search('BOARD_ID').catch(error => {
-       if (error) {
-           console.log('error ', error);
-       }
-   });
-   console.log('response', response);
+    let response;
+    try {
+        response = await Trello.board.search('BOARD_ID');
+    } catch (error) {
+        if (error) {
+            console.log('error ', error);
+        }
+    }
+    console.log('response', response);
 ```
 
 #### Search Field Board
 ```ts
-    let response = await Trello.board.searchField('BOARD_ID', 'FIELD_NAME').catch(error => {
+    let response;
+    try {
+        response = await Trello.board.searchField('BOARD_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Board Cards
 ```ts
-    let response = await Trello.board.searchCards('BOARD_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.board.searchCards('BOARD_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
-
+    }
     console.log('response', response);
 ```
 
@@ -102,20 +113,26 @@ Trello.setOauthToken(oauthToken);
         labelNames_purple: 'Test Label 5',
         labelNames_blue: 'Test Label 6'
     };
-    let response = await Trello.board.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.board.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Delete Board
 ```ts
-    let response = await Trello.board.del('BOARD_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.board.del('BOARD_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

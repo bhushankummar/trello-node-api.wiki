@@ -25,21 +25,27 @@ Trello.setOauthToken(oauthToken);
         color: 'orange', // REQUIRED
         idBoard: 'BOARD_ID' // REQUIRED
     };
-    let response = await Trello.label.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.label.create(data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Label
 ```ts
-    let response = await Trello.label.search('LABEL_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.label.search('LABEL_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
@@ -50,20 +56,26 @@ Trello.setOauthToken(oauthToken);
         name: 'NAME',
         color: 'red'
     };
-    let response = await Trello.label.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.label.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Delete Label
 ```ts
-    let response = await Trello.label.del('LABEL_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.label.del('LABEL_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

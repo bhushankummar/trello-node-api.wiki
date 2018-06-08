@@ -20,10 +20,13 @@ Trello.setOauthToken(oauthToken);
 
 #### Search Enterprise
 ```ts
-    let response = await Trello.enterprise.search('ENTERPRISE_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.enterprise.search('ENTERPRISE_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
-``` 
+```

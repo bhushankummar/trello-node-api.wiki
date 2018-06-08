@@ -26,31 +26,40 @@ Trello.setOauthToken(oauthToken);
         idListSource: 'LIST_ID',
         pos: 'top'
     };
-    let response = await Trello.list.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.list.create(data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search List
 ```ts
-    let response = await Trello.list.search('LIST_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.list.search('LIST_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Field List
 ```ts
-    let response = await Trello.list.searchField('LIST_ID', 'FIELD_NAME').catch(error => {
+    let response;
+    try {
+        response = await Trello.list.searchField('LIST_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
@@ -63,10 +72,13 @@ Trello.setOauthToken(oauthToken);
         pos: 'top',
         subscribed: false
     };
-    let response = await Trello.list.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.list.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

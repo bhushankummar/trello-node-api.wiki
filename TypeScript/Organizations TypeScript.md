@@ -26,31 +26,40 @@ Trello.setOauthToken(oauthToken);
         name: 'NAME',
         website: 'https://example.com'
     };
-    let response = await Trello.organization.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.organization.create(data)
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Organization
 ```ts
-    let response = await Trello.organization.search('ORGANIZATION_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.organization.search('ORGANIZATION_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Field Organization
 ```ts
-    let response = await Trello.organization.searchField('ORGANIZATION_ID', 'FIELD_NAME').catch(error => {
+    let response;
+    try {
+        response = await Trello.organization.searchField('ORGANIZATION_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 #### Update Organization
@@ -70,20 +79,26 @@ Trello.setOauthToken(oauthToken);
         prefs_orgInviteRestrict: '*.test.com',
         prefs_permissionLevel: 'public'
     };
-    let response = await Trello.organization.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.organization.update(id, data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Delete Organization
 ```ts
-    let response = await Trello.organization.del('ORGANIZATION_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.organization.del('ORGANIZATION_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```

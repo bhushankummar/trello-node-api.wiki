@@ -69,7 +69,7 @@ Trello.setOauthToken(oauthToken);
     } catch (error) {
      if (error) {
          console.log('error ', error);
-     }
+       }
     }
     console.log('response', response);
 ```

@@ -20,31 +20,39 @@ Trello.setOauthToken(oauthToken);
 
 #### Search Member
 ```ts
-    let response = await Trello.member.search('MEMBER_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.member.search('MEMBER_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Field Member
 ```ts
-    let response = await Trello.member.searchField('MEMBER_ID', 'FIELD_NAME').catch(error => {
+    try {
+        response = await Trello.member.searchField('MEMBER_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Member Board
 ```ts
-    let response = await Trello.member.searchBoards('MEMBER_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.member.searchBoards('MEMBER_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 

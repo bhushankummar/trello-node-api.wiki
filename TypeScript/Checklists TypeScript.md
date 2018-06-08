@@ -21,35 +21,43 @@ Trello.setOauthToken(oauthToken);
 #### Create Checklist
 ```ts
     let data = {
-        idCard: 'CARD_ID', // required
+        idCard: 'CARD_ID', // REQUIRED
         name: 'CHECKLIST_NAME',
         pos: 1
     };
-    let response = await Trello.checklist.create(data).catch(error => {
+    let response;
+    try {
+        response = await Trello.checklist.create(data);
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Search Checklist
 ```ts
-    let response = await Trello.checklist.search('CHECKLIST_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.checklist.search('CHECKLIST_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
-``` 
+```
 
 #### Search Field checklist
 ```ts
-    let response = await Trello.checklist.searchField('CHECKLIST_ID', 'FIELD_NAME').catch(error => {
+    try {
+        response = await Trello.checklist.searchField('CHECKLIST_ID', 'FIELD_NAME');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
@@ -60,20 +68,26 @@ Trello.setOauthToken(oauthToken);
         name: 'CHECKLIST_NAME',
         pos: 'top'
     };
-    let response = await Trello.checklist.update(id, data).catch(error => {
+    let response;
+    try {
+        response = await Trello.checklist.update(id, data)
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
 
 #### Delete checklist
 ```ts
-    let response = await Trello.checklist.del('CHECKLIST_ID').catch(error => {
+    let response;
+    try {
+        response = await Trello.checklist.del('CHECKLIST_ID');
+    } catch (error) {
         if (error) {
             console.log('error ', error);
         }
-    });
+    }
     console.log('response', response);
 ```
